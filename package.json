@@ -1,0 +1,13 @@
+{
+  "name": "apps-script-booking",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free booking requests for any website, approved by you, using only your Google account.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "demo": "node dev/serve.mjs",
+    "test": "node --test"
+  }
+}

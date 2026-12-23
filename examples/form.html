@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an appointment</title>
+  <link rel="stylesheet" href="../web/booking.css">
+</head>
+<body>
+  <form id="booking" class="booking-form">
+    <h1>Book an appointment</h1>
+    <label>Name <input name="name" autocomplete="name" required minlength="2"></label>
+    <label class="half">Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+    <label class="half">Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Service
+      <select name="service"><option>Consultation</option><option>Follow-up</option></select>
+    </label>
+    <label class="half">Date <input name="date" type="date" required></label>
+    <label class="half">Time <input name="time" type="time" step="900" required></label>
+    <label>Notes <textarea name="notes" rows="3" maxlength="1500"></textarea></label>
+    <button type="submit">Request appointment</button>
+    <p data-status></p>
+    <p data-fallback hidden>Call <a href="tel:5550100100">(555) 010-0100</a> or email <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+  </form>
+  <script type="module">
+    import { attachForm } from "../web/booking.js";
+    attachForm(document.querySelector("#booking"), {
+      endpoint: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
+    });
+  </script>
+</body>
+</html>
